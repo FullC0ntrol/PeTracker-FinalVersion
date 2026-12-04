@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   getCurrentUser,
+  loginAsDemo as apiLoginAsDemo,
   login as apiLogin,
   logout as apiLogout,
   register as apiRegister,
@@ -31,6 +32,10 @@ export default function AuthProvider({ children }) {
         const result = await apiLogin(email, pin)
         setUser(result.user)
       },
+      async loginAsDemo() {
+        const result = await apiLoginAsDemo()
+        setUser(result.user)
+      },
       async register(account) {
         const result = await apiRegister(account)
         setUser(result.user)
@@ -39,6 +44,8 @@ export default function AuthProvider({ children }) {
         await apiLogout()
         setUser(null)
       },
+      updateUser: setUser,
+
     }),
     [user, isLoading],
   )

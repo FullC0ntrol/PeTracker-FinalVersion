@@ -9,6 +9,9 @@ import DashboardPage from './pages/owner/DashboardPage'
 import LoginPage from './pages/public/LoginPage'
 import CheckEmailPage from './pages/public/CheckEmailPage'
 import RegisterPage from './pages/public/RegisterPage.jsx'
+import SettingsPage from './pages/owner/SettingsPage.jsx'
+import PetNewPage from './pages/owner/PetNewPage.jsx'
+import PetEditPage from './pages/owner/PetEditPage.jsx'
 
 import PublicLayout from './components/layout/PublicLayout'
 import RootLayout from './components/layout/RootLayout'
@@ -46,11 +49,11 @@ export const router = createBrowserRouter([
             element: <OwnerLayout />,
             children: [
               { path: 'panel', element: <DashboardPage /> },
-              { path: 'zwierzeta/nowe', element: <Placeholder title="Nowe zwierzę" /> },
+              { path: 'zwierzeta/nowe', element: <PetNewPage /> },
               { path: 'zwierzeta/:id', element: <PetProfilePage /> },
-              { path: 'zwierzeta/:id/edytuj', element: <Placeholder title="Edycja zwierzęcia" /> },
+              { path: 'zwierzeta/:id/edytuj', element: <PetEditPage /> },
               { path: 'zwierzeta/:id/tag', element: <Placeholder title="Tag zwierzęcia" /> },
-              { path: 'ustawienia', element: <Placeholder title="Ustawienia" /> },
+              { path: 'ustawienia', element: <SettingsPage />},
             ],
           },
         ],

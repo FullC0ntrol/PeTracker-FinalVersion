@@ -28,3 +28,14 @@ export function logout() {
   return request('POST', '/auth/logout')
 }
 
+export function getDemoLogin() {
+  return request('GET', '/auth/demo')
+}
+
+export function loginAsDemo() {
+  return request('POST', '/auth/demo')
+}
+
+export function updateSettings(settings) {
+  return request('PATCH', '/me', settings)
+}

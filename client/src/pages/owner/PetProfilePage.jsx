@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router'
-import { Pencil, Plus, QrCode, Siren } from 'lucide-react'
+import { Link, useParams, useSearchParams } from 'react-router'
+import { Activity, Pencil, Plus, QrCode, Siren } from 'lucide-react'
 import { getPetById } from '../../api/pets.js'
 import PetActionsSheet from '../../components/pets/PetActionsSheet.jsx'
 import PetAvatar from '../../components/pets/PetAvatar.jsx'
@@ -9,14 +9,25 @@ import ErrorState from '../../components/ui/ErrorState.jsx'
 import Spinner from '../../components/ui/Spinner.jsx'
 import { useAsync } from '../../hooks/useAsync.js'
 import { cn } from '../../lib/cn.js'
-import { formatAge, speciesLabel } from '../../lib/format.js'
+import { formatAge, speciesLabel, formatDate, formatWeight } from '../../lib/format.js'
 import { setLastPetId } from '../../lib/lastPet.js'
+import Tabs from '../../components/ui/Tabs.jsx'
+import Button from '../../components/ui/Button.jsx'
+import Card from '../../components/ui/Card.jsx'
+import EmptyState from '../../components/ui/EmptyState.jsx'
 
 /*
   Ekran skupiony na JEDNYM zwierzęciu — główny ekran panelu.
   Od góry: przełącznik zwierząt i duża karta zwierzęcia (później dojdą tryb zaginięcia, zakładki
   i skanowania). Cała nawigacja jest w arkuszu pod pływającym przyciskiem „Akcje”.
 */
+
+const TABS = [
+  { id: 'info', label: 'Dane' },
+  { id: 'health', label: 'Zdrowie' },
+  { id: 'activity', label: 'Aktywność' },
+]
+
 export default function PetProfilePage() {
   const { id } = useParams()
   const { data: pet, error, isLoading, reload } = useAsync(() => getPetById(id), [id])
@@ -39,13 +50,7 @@ export default function PetProfilePage() {
         <>
           <PetHero pet={pet} />
 
-          <button
-            type="button"
-            onClick={() => setIsSheetOpen(true)}
-            className="mx-auto block text-sm font-semibold text-ink-muted underline-offset-4 hover:underline"
-          >
-            Więcej akcji: spacer, harmonogram, weterynarz, zawieszka…
-          </button>
+          <ProfileTabs pet={pet} />
 
           <ActionsButton pet={pet} isOpen={isSheetOpen} onClick={() => setIsSheetOpen(true)} />
           <PetActionsSheet open={isSheetOpen} onClose={() => setIsSheetOpen(false)} pet={pet} />
@@ -111,6 +116,75 @@ function PetHero({ pet }) {
         </Link>
       </div>
     </section>
+  )
+}
+
+function ProfileTabs({ pet }) {
+  const [searchParams, setSearchParams] = useSearchParams()
+  const requestedTab = searchParams.get('tab')
+  const activeTab = TABS.some((tab) => tab.id === requestedTab) ? requestedTab : 'info'
+
+  function handleTabChange(tabId) {
+    setSearchParams(tabId === 'info' ? {} : { tab: tabId }, { replace: true })
+  }
+
+  return (
+    <Tabs tabs={TABS} activeTab={activeTab} onChange={handleTabChange} label="Sekcje profilu">
+      {activeTab === 'info' && <InfoTab pet={pet} />}
+      {activeTab === 'health' && <HealthTab pet={pet} />}
+    </Tabs>
+  )
+}
+
+function InfoTab({ pet }) {
+  const rows = [
+    ['Gatunek', speciesLabel(pet.species)],
+    ['Rasa', pet.breed || '—'],
+    [
+      'Data urodzenia',
+      pet.birthDate ? `${formatDate(pet.birthDate)} (${formatAge(pet.birthDate)})` : '—',
+    ],
+    ['Waga', formatWeight(pet.weightKg)],
+  ]
+
+  return (
+    <Card padding="sm">
+      <dl className="divide-y divide-line">
+        {rows.map(([label, value]) => (
+          <div key={label} className="flex justify-between gap-4 py-3 first:pt-0 last:pb-0">
+            <dt className="text-ink-muted">{label}</dt>
+            <dd className="text-right font-medium">{value}</dd>
+          </div>
+        ))}
+      </dl>
+    </Card>
+  )
+}
+
+function HealthTab({ pet }) {
+  if (!pet.medicalNotes) {
+    return (
+      <EmptyState
+        icon={Activity}
+        title="Brak uwag medycznych"
+        description="Dopisz choroby, leki, alergie albo ważne informacje o zachowaniu — zobaczy je znalazca."
+        action={
+          <Button to={`/zwierzeta/${pet.id}/edytuj`} size="sm" icon={Pencil}>
+            Uzupełnij
+          </Button>
+        }
+      />
+    )
+  }
+
+  return (
+    <Card padding="sm" className="space-y-3">
+      {/* whitespace-pre-line: zachowujemy podział na linie wpisany w formularzu. */}
+      <p className="whitespace-pre-line">{pet.medicalNotes}</p>
+      <p className="text-sm text-ink-muted">
+        Te informacje widzi osoba, która zeskanuje zawieszkę.
+      </p>
+    </Card>
   )
 }
 

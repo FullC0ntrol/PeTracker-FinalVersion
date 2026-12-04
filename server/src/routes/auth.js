@@ -1,4 +1,5 @@
 import { Router } from 'express'
+import { config } from '../config.js'
 import { query } from '../db.js'
 import { HttpError } from '../errors.js'
 import { toUser } from '../mappers.js'
@@ -83,6 +84,27 @@ authRouter.post('/login', limitLoginByIp, limitLoginByEmail, async (req, res) =>
 // Niezalogowany dostaje user: null zamiast 401, bo to zwykła sytuacja przy starcie aplikacji.
 authRouter.get('/me', loadUser, (req, res) => {
   res.json({ user: req.user ? toUser(req.user) : null })
+})
+
+authRouter.get('/demo', (req, res) => {
+  res.json({ enabled: config.demoLogin, email: config.demoLogin ? config.demoEmail : null })
+})
+
+authRouter.post('/demo', async (req, res) => {
+  if (!config.demoLogin) throw new HttpError(404, 'Logowanie na konto demo jest wyłączone.')
+
+  const { rows } = await query('SELECT id, email, name, phone FROM users WHERE email = $1', [
+    config.demoEmail,
+  ])
+  if (!rows[0]) {
+    throw new HttpError(
+      404,
+      'Konto demo nie istnieje. Uruchom serwer z SEED_DEMO_DATA=true na pustej bazie.',
+    )
+  }
+
+  setSessionCookie(res, rows[0].id)
+  res.json({ user: toUser(rows[0]) })
 })
 
 // Token zostaje ważny do końca terminu, wylogowanie tylko usuwa ciasteczko z przeglądarki.

@@ -1,19 +1,24 @@
 import { useState } from 'react'
+import { PawPrint } from 'lucide-react'
 import { Link, useLocation, Navigate } from 'react-router'
+import { getDemoLogin } from '../../api/auth.js'
 import PageHeader from '../../components/layout/PageHeader.jsx'
 import Button from '../../components/ui/Button.jsx'
 import Card from '../../components/ui/Card.jsx'
 import Input from '../../components/ui/Input.jsx'
-
+import { useAsync } from '../../hooks/useAsync.js'
 import { useAuth } from '../../hooks/useAuth.js'
 
 export default function LoginPage() {
-  const { user, login } = useAuth()
+  const { user, login, loginAsDemo } = useAuth()
   const location = useLocation()
+  const { data } = useAsync(getDemoLogin, [])
   const [email, setEmail] = useState('')
   const [pin, setPin] = useState('')
   const [error, setError] = useState('')
+  const [demoError, setDemoError] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [isLoggingIn, setIsLoggingIn] = useState(false)
 
   // RequireAuth zapisał tu stronę, na którą użytkownik próbował wejść przed zalogowaniem.
   const from = location.state?.from
@@ -30,6 +35,18 @@ export default function LoginPage() {
       setIsSubmitting(false)
     }
   }
+
+  async function handleDemoLogin() {
+    setDemoError('')
+    setIsLoggingIn(true)
+    try {
+      await loginAsDemo()
+    } catch (loginError) {
+      setDemoError(loginError.message)
+      setIsLoggingIn(false)
+    }
+  }
+
   return (
     <div className="mx-auto max-w-sm">
       <PageHeader title="Logowanie" description="Wpisz adres e-mail i swój 6-cyfrowy PIN." />
@@ -57,6 +74,25 @@ export default function LoginPage() {
         <Button type="submit" size="lg" fullWidth disabled={isSubmitting}>
           {isSubmitting ? 'Loguję…' : 'Zaloguj się'}
         </Button>
+        {data?.enabled && (
+          <div className="space-y-2">
+            <Button
+              type="button"
+              variant="ghost"
+              icon={PawPrint}
+              fullWidth
+              onClick={handleDemoLogin}
+              disabled={isLoggingIn}
+            >
+              {isLoggingIn ? 'Loguję…' : 'Wejdź na konto demo'}
+            </Button>
+            {demoError && (
+              <p role="alert" className="text-center text-sm font-medium text-alert">
+                {demoError}
+              </p>
+            )}
+          </div>
+        )}
         <p className="text-center text-sm text-ink-muted">
           Nie masz konta?{' '}
           <Link

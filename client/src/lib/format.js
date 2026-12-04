@@ -33,3 +33,30 @@ const SPECIES_LABELS = { dog: 'Pies', cat: 'Kot', other: 'Inne zwierzę' }
 export function speciesLabel(species) {
   return SPECIES_LABELS[species] ?? SPECIES_LABELS.other
 }
+
+/*
+  Formatowanie dat, liczb i tekstów do wyświetlenia. Same funkcje czyste: dostają wartość,
+  zwracają napis, niczego nie zmieniają — łatwo je testować i używać w każdym komponencie.
+
+  Intl.* to wbudowane w przeglądarkę narzędzia do formatowania zgodnie z językiem (tu: polski),
+  np. „17 paź 2026, 14:05” albo „17,5 kg”, bez dodatkowych bibliotek.
+*/
+
+const LOCALE = 'pl-PL'
+
+const dateFormatter = new Intl.DateTimeFormat(LOCALE, { day: 'numeric', month: 'long', year: 'numeric' })
+
+const weightFormatter = new Intl.NumberFormat(LOCALE, { maximumFractionDigits: 1 })
+
+// "2023-05-14" → "14 maja 2023". Datę bez godziny składamy z części, żeby strefa czasowa
+// nie przesunęła jej o dzień (new Date("2023-05-14") to północ czasu UTC, nie polskiego).
+export function formatDate(value) {
+  if (!value) return '—'
+  const [year, month, day] = value.slice(0, 10).split('-').map(Number)
+  return dateFormatter.format(new Date(year, month - 1, day))
+}
+
+export function formatWeight(kg) {
+  if (kg === null || kg === undefined) return '—'
+  return `${weightFormatter.format(kg)} kg`
+}
