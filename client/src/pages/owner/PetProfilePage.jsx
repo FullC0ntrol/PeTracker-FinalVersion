@@ -15,6 +15,8 @@ import Tabs from '../../components/ui/Tabs.jsx'
 import Button from '../../components/ui/Button.jsx'
 import Card from '../../components/ui/Card.jsx'
 import EmptyState from '../../components/ui/EmptyState.jsx'
+import PhoneNotice from '../../components/pets/PhoneNotice.jsx'
+import { useAuth } from '../../hooks/useAuth.js'
 
 /*
   Ekran skupiony na JEDNYM zwierzęciu — główny ekran panelu.
@@ -29,6 +31,7 @@ const TABS = [
 ]
 
 export default function PetProfilePage() {
+  const { user } = useAuth()
   const { id } = useParams()
   const { data: pet, error, isLoading, reload } = useAsync(() => getPetById(id), [id])
   const [isSheetOpen, setIsSheetOpen] = useState(false)
@@ -49,6 +52,7 @@ export default function PetProfilePage() {
       ) : (
         <>
           <PetHero pet={pet} />
+          {!user.phone && <PhoneNotice />}
 
           <ProfileTabs pet={pet} />
 

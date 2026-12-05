@@ -8,7 +8,7 @@ import Spinner from '../../components/ui/Spinner.jsx'
 import { useAsync } from '../../hooks/useAsync.js'
 import { getLastPetId } from '../../lib/lastPet.js'
 import { useAuth } from '../../hooks/useAuth.js'
-
+import PhoneNotice from '../../components/pets/PhoneNotice.jsx'
 /*
   /panel nie ma już własnej listy kart. Jeśli są zwierzęta, od razu otwieramy ekran
   ostatnio oglądanego (albo pierwszego) — tam jest przełącznik u góry i arkusz „Akcje”.
@@ -32,6 +32,7 @@ export default function DashboardPage() {
   return (
     <div className="space-y-6 pt-4">
       <h1 className="text-2xl font-bold tracking-tight">Cześć, {user.name}</h1>
+      {!user.phone && <PhoneNotice />}
       <EmptyState
         icon={PawPrint}
         title="Nie masz jeszcze zwierząt"

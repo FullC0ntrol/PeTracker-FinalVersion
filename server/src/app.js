@@ -4,6 +4,8 @@ import { errorHandler, notFound } from './middleware/errorHandler.js'
 import { authRouter } from './routes/auth.js'
 import { petsRouter } from './routes/pets.js'
 import { meRouter } from './routes/me.js'
+import { tagsRouter } from './routes/tags.js'
+
 // Aplikacja jest osobno od index.js, żeby testy mogły ją tworzyć bez uruchamiania serwera.
 export function createApp() {
   const app = express()
@@ -17,6 +19,8 @@ export function createApp() {
   app.use('/api/auth', authRouter)
   app.use('/api/pets', petsRouter)
   app.use('/api/me', meRouter)
+  app.use('/api', tagsRouter)
+
   // 404 i obsługa błędów muszą być na samym końcu.
   app.use('/api', notFound)
   app.use(errorHandler)

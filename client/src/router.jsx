@@ -12,6 +12,7 @@ import RegisterPage from './pages/public/RegisterPage.jsx'
 import SettingsPage from './pages/owner/SettingsPage.jsx'
 import PetNewPage from './pages/owner/PetNewPage.jsx'
 import PetEditPage from './pages/owner/PetEditPage.jsx'
+import TagPage from './pages/finder/TagPage.jsx'
 
 import PublicLayout from './components/layout/PublicLayout'
 import RootLayout from './components/layout/RootLayout'
@@ -19,8 +20,11 @@ import FinderLayout from './components/layout/FinderLayout'
 import OwnerLayout from './components/layout/OwnerLayout'
 import RequireAuth from './components/layout/RequireAuth'
 
+import DevUiRoute from './pages/DevUi.jsx'
+
 export const router = createBrowserRouter([
   {
+
     element: <RootLayout />,
     children: [
       {
@@ -32,13 +36,14 @@ export const router = createBrowserRouter([
           { path: 'auth/verify', element: <Placeholder title="Weryfikacja logowania" /> },
           { path: '*', element: <NotFoundPage /> },
           { path: 'rejestracja', element: <RegisterPage /> },
+          { path: 'dev-ui', element: <DevUiRoute /> }, // STRONA DO TESTOWANIA KOMPONENTOW UI . USUN 
         ],
       },
       {
         path: 't/:tagId',
         element: <FinderLayout />,
         children: [
-          { index: true, element: <Placeholder title="Strona tagu" /> },
+          { index: true, element: <TagPage /> },
           { path: 'lokalizacja', element: <Placeholder title="Udostępnij lokalizację" /> },
         ],
       },

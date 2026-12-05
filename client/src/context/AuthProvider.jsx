@@ -1,3 +1,4 @@
+// Zarządza stanem zalogowanego użytkownika i udostępnia go reszcie aplikacji przez AuthContext.
 import { useEffect, useMemo, useState } from 'react';
 import {
   getCurrentUser,
