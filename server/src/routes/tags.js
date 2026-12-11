@@ -36,6 +36,9 @@ tagsRouter.get('/tags/:code', loadUser, async (req, res) => {
   if (!tag) return res.json({ variant: 'inactive' , code})
   if (!tag.is_active || !tag.pet_id) return res.json({ variant: 'inactive', code })
   const publicPet = { name: tag.name, species: tag.species, medicalNotes: tag.medical_notes }
+  if (tag.is_lost) {
+    return res.json({ variant: 'lost', code, pet: publicPet, phone: tag.phone, message: tag.lost_message })
+  }
 // D5: numer jest potrzebny do przycisku „Zadzwoń” (link tel:), ale interfejs nie wyświetla go jako tekstu.
   res.json({ variant: 'found', code, pet: publicPet, phone: tag.phone })
 })

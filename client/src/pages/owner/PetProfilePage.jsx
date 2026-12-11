@@ -17,7 +17,7 @@ import Card from '../../components/ui/Card.jsx'
 import EmptyState from '../../components/ui/EmptyState.jsx'
 import PhoneNotice from '../../components/pets/PhoneNotice.jsx'
 import { useAuth } from '../../hooks/useAuth.js'
-
+import LostModeSwitch from '../../components/pets/LostModeSwitch.jsx'
 /*
   Ekran skupiony na JEDNYM zwierzęciu — główny ekran panelu.
   Od góry: przełącznik zwierząt i duża karta zwierzęcia (później dojdą tryb zaginięcia, zakładki
@@ -33,8 +33,16 @@ const TABS = [
 export default function PetProfilePage() {
   const { user } = useAuth()
   const { id } = useParams()
-  const { data: pet, error, isLoading, reload } = useAsync(() => getPetById(id), [id])
+  const { data, error, isLoading, reload } = useAsync(() => getPetById(id), [id])
   const [isSheetOpen, setIsSheetOpen] = useState(false)
+
+  /*
+    Po włączeniu trybu zaginięcia API zwraca zaktualizowane zwierzę. Zapisujemy je tutaj, zamiast
+    ładować całą stronę od nowa (bez mrugnięcia spinnera). Sprawdzamy id, żeby po przejściu
+    na profil innego zwierzęcia nie pokazać przez chwilę danych poprzedniego.
+  */
+  const [updatedPet, setUpdatedPet] = useState(null)
+  const pet = updatedPet?.id === data?.id ? updatedPet : data
 
   // Zapamiętujemy oglądane zwierzę — następne wejście na /panel otworzy właśnie je.
   useEffect(() => {
@@ -53,7 +61,7 @@ export default function PetProfilePage() {
         <>
           <PetHero pet={pet} />
           {!user.phone && <PhoneNotice />}
-
+          <LostModeSwitch key={pet.id} pet={pet} onChange={setUpdatedPet} />
           <ProfileTabs pet={pet} />
 
           <ActionsButton pet={pet} isOpen={isSheetOpen} onClick={() => setIsSheetOpen(true)} />

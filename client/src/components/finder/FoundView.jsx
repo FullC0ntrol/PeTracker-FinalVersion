@@ -15,7 +15,7 @@ export default function FounderView({ pet, phone }) {
   return (
     <div className="space-y-6">
       <div className="flex flex-col items-center gap-4 pt-4 text-center">
-        <PetAvatar pet={pet.name} species={pet.species} size="xl" />
+        <PetAvatar name={pet.name} species={pet.species} size="xl" />
         <div className="space-y-1">
           <h1 className="text-3xl font-extrabold tracking-tight">Cześć, jestem {pet.name}!</h1>
           <p className="text-ink-muted">Jeśli jestem sam, mój opiekun na pewno się o mnie martwi.</p>

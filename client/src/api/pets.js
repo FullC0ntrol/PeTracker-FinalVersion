@@ -29,3 +29,7 @@ export function createPet(data) {
 export function updatePet(id, changes) {
   return request('PATCH', petPath(id), changes)
 }
+
+export function setLostMode(id, isLost, message = '') {
+  return request('PATCH', `${petPath(id)}/lost`, { isLost, message})
+}

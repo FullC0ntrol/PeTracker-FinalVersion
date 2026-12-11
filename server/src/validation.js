@@ -83,3 +83,8 @@ export function parseSettings(body) {
   }
   return { name, phone }
 }
+
+export function parseLostMode(body) {
+  if (typeof body.isLost !== 'boolean') throw new HttpError(400, 'Brak informacji, czy włączyć tryb zaginięcia.')
+  return { isLost: body.isLost, message: text(body.message, 500, 'Komunikat')}
+}

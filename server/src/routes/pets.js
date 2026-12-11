@@ -3,7 +3,7 @@ import { query } from '../db.js'
 import { toPet } from '../mappers.js'
 import { requireAuth } from '../middleware/requireAuth.js'
 import { findOwnPet, PET_SELECT } from '../services/pets.js'
-import { parsePet } from '../validation.js'
+import { parsePet, parseLostMode } from '../validation.js'
 
 export const petsRouter = Router()
 
@@ -54,5 +54,16 @@ petsRouter.patch('/:id', async (req, res) => {
     const setClause = entries.map(([field], index) => `${COLUMNS[field]} = $${index + 2}`).join(', ')
     await query(`UPDATE pets SET ${setClause} WHERE id = $1`, [req.params.id, ...entries.map(([, value]) => value)])
   }
+  res.json(toPet(await findOwnPet(req.params.id, req.user.id)))
+})
+
+petsRouter.patch('/:id/lost', async (req, res) => {
+  await findOwnPet(req.params.id, req.user.id)
+  const { isLost, message } = parseLostMode(req.body)
+  await query('UPDATE pets SET is_lost = $1, lost_message = $2 WHERE id = $3', [
+    isLost,
+    isLost ? message : '',
+    req.params.id, 
+  ])
   res.json(toPet(await findOwnPet(req.params.id, req.user.id)))
 })
