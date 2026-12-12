@@ -60,3 +60,30 @@ export function formatWeight(kg) {
   if (kg === null || kg === undefined) return '—'
   return `${weightFormatter.format(kg)} kg`
 }
+
+const dateTimeFormatter = new Intl.DateTimeFormat(LOCALE, {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  hour: '2-digit',
+  minute: '2-digit',
+})
+const timeFormatter = new Intl.DateTimeFormat(LOCALE, { hour: '2-digit', minute: '2-digit' })
+const relativeFormatter = new Intl.RelativeTimeFormat(LOCALE, { numeric: 'auto' })
+
+// „dziś, 14:05”, „wczoraj, 8:12”, „3 dni temu” — czytelniejsze niż pełna data dla świeżych zdarzeń.
+export function formatRelative(value) {
+  const date = new Date(value)
+  const startOfToday = new Date()
+  startOfToday.setHours(0, 0, 0, 0)
+  const daysAgo = Math.ceil((startOfToday - date) / DAY_MS)
+
+  if (daysAgo <= 0) return `dziś, ${timeFormatter.format(date)}`
+  if (daysAgo === 1) return `wczoraj, ${timeFormatter.format(date)}`
+  if (daysAgo < 7) return relativeFormatter.format(-daysAgo, 'day')
+  return formatDateTime(value)
+}
+
+export function formatDateTime(value) {
+  return dateTimeFormatter.format(new Date(value))
+}

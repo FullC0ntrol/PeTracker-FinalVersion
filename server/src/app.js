@@ -5,6 +5,7 @@ import { authRouter } from './routes/auth.js'
 import { petsRouter } from './routes/pets.js'
 import { meRouter } from './routes/me.js'
 import { tagsRouter } from './routes/tags.js'
+import { activitiesRouter } from './routes/activities.js'
 
 // Aplikacja jest osobno od index.js, żeby testy mogły ją tworzyć bez uruchamiania serwera.
 export function createApp() {
@@ -20,6 +21,7 @@ export function createApp() {
   app.use('/api/pets', petsRouter)
   app.use('/api/me', meRouter)
   app.use('/api', tagsRouter)
+  app.use('/api', activitiesRouter)
 
   // 404 i obsługa błędów muszą być na samym końcu.
   app.use('/api', notFound)

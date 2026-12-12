@@ -3,6 +3,8 @@ import { resolveTag } from '../../api/tags.js'
 import FoundView from '../../components/finder/FoundView.jsx'
 import InactiveTagView from '../../components/finder/InactiveTagView.jsx'
 import LostView from '../../components/finder/LostView.jsx'
+import OwnerQuickLog from '../../components/finder/OwnerQuickLog.jsx'
+import { useAuth } from '../../hooks/useAuth.js'
 
 import Spinner from '../../components/ui/Spinner.jsx'
 import { useAsync } from '../../hooks/useAsync.js'
@@ -19,7 +21,16 @@ import { useAsync } from '../../hooks/useAsync.js'
 
 export default function TagPage() {
   const { tagId } = useParams()
-  return <TagContent code={tagId} />
+
+  const { user, isLoading: isAuthLoading } = useAuth()
+
+  // Czekamy, aż wiadomo, kto jest zalogowany. Inaczej strona zapytałaby serwer dwa razy
+  // (raz „anonimowo”, raz po wczytaniu sesji) i zapisała w historii dwa skany.
+  if (isAuthLoading) return <Loading />
+
+  // `key`: po zalogowaniu albo wylogowaniu pytamy serwer od nowa,
+  // bo zmienia się odpowiedź na pytanie „czy skanuje właściciel”.
+  return <TagContent key={user?.id ?? 'anonymous'} code={tagId} />
 }
 
 function TagContent({ code }) {
@@ -42,10 +53,12 @@ function TagContent({ code }) {
     )
   }
   switch (tag.variant) {
-    case 'found':
-      return <FoundView pet={tag.pet} phone={tag.phone} />
+    case 'owner':
+      return <OwnerQuickLog pet={tag.pet} />
     case 'lost':
       return <LostView code={tag.code} pet={tag.pet} phone={tag.phone} message={tag.message} />
+    case 'found':
+      return <FoundView pet={tag.pet} phone={tag.phone} />
     default:
       return <InactiveTagView code={tag.code} />
   }

@@ -34,6 +34,12 @@ tagsRouter.get('/tags/:code', loadUser, async (req, res) => {
   )
   const tag = rows[0]
   if (!tag) return res.json({ variant: 'inactive' , code})
+  
+  const isOwner = Boolean(req.user && tag.owner_id === req.user.id)
+  if (isOwner) {
+    return res.json({ variant: 'owner', code, pet: { id: tag.pet_id, name: tag.name, species: tag.species}})
+  }
+  
   if (!tag.is_active || !tag.pet_id) return res.json({ variant: 'inactive', code })
   const publicPet = { name: tag.name, species: tag.species, medicalNotes: tag.medical_notes }
   if (tag.is_lost) {
@@ -42,3 +48,4 @@ tagsRouter.get('/tags/:code', loadUser, async (req, res) => {
 // D5: numer jest potrzebny do przycisku „Zadzwoń” (link tel:), ale interfejs nie wyświetla go jako tekstu.
   res.json({ variant: 'found', code, pet: publicPet, phone: tag.phone })
 })
+

@@ -19,3 +19,7 @@ export function toPet(row) {
     createdAt: row.created_at,
   }
 }
+
+export function toActivity(row) {
+  return { id: row.id, petId: row.pet_id, type: row.type, occurredAt: row.occurred_at }
+}
