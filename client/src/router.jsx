@@ -13,6 +13,7 @@ import SettingsPage from './pages/owner/SettingsPage.jsx'
 import PetNewPage from './pages/owner/PetNewPage.jsx'
 import PetEditPage from './pages/owner/PetEditPage.jsx'
 import TagPage from './pages/finder/TagPage.jsx'
+import ShareLocationPage from './pages/finder/ShareLocationPage.jsx'
 
 import PublicLayout from './components/layout/PublicLayout'
 import RootLayout from './components/layout/RootLayout'
@@ -44,7 +45,7 @@ export const router = createBrowserRouter([
         element: <FinderLayout />,
         children: [
           { index: true, element: <TagPage /> },
-          { path: 'lokalizacja', element: <Placeholder title="Udostępnij lokalizację" /> },
+          { path: 'lokalizacja', element: <ShareLocationPage /> },
         ],
       },
       {

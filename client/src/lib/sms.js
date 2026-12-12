@@ -29,4 +29,15 @@ export function buildSmsLink(phone, body) {
 }
 
 // 5 miejsc po przecinku to ok. 1 m dokładności — więcej nie ma sensu przy GPS telefonu.
-export function 
+export function mapsLink(latitude, longitude) {
+  return `https://maps.google.com/?q=${latitude.toFixed(5)},${longitude.toFixed(5)}`
+}
+
+export function buildFinderMessage(petName, position) {
+  const intro = `Dzień dobry, znalazłem/znalazłam Pani/Pana zwierzę: ${petName} (wiadomość ze strony zawieszki PetTrace).`
+  if (!position) {
+    return `${intro} Nie udało się pobrać lokalizacji z telefonu - opisuję miejsce, w którym jestem: `
+  }
+  const accuracy = Math.round(position.accuracy)
+  return `${intro} Jestem tutaj: ${mapsLink(position.latitude, position.longitude)} (dokładność ok. ${accuracy} m).`
+}
