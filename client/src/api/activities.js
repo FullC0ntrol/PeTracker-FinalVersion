@@ -11,3 +11,7 @@ import { request } from './request'
 export function logActivity(petId, type){
   return request('POST', `/pets/${encodeURIComponent(petId)}/activities`, { type })
 }
+
+export function getActivities(petId, days = 7) {
+  return request('GET', `/pets/${encodeURIComponent(petId)}/activities?days=${days}`)
+}

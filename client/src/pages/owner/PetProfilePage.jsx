@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router'
-import { Activity, Pencil, Plus, QrCode, Siren } from 'lucide-react'
+import { Activity, Pencil, Plus, QrCode, Siren, Footprints } from 'lucide-react'
 import { getPetById } from '../../api/pets.js'
 import PetActionsSheet from '../../components/pets/PetActionsSheet.jsx'
 import PetAvatar from '../../components/pets/PetAvatar.jsx'
@@ -18,6 +18,9 @@ import EmptyState from '../../components/ui/EmptyState.jsx'
 import PhoneNotice from '../../components/pets/PhoneNotice.jsx'
 import { useAuth } from '../../hooks/useAuth.js'
 import LostModeSwitch from '../../components/pets/LostModeSwitch.jsx'
+import { getActivities } from '../../api/activities.js'
+import ActivityList from '../../components/pets/ActivityList.jsx'
+
 /*
   Ekran skupiony na JEDNYM zwierzęciu — główny ekran panelu.
   Od góry: przełącznik zwierząt i duża karta zwierzęcia (później dojdą tryb zaginięcia, zakładki
@@ -144,6 +147,7 @@ function ProfileTabs({ pet }) {
     <Tabs tabs={TABS} activeTab={activeTab} onChange={handleTabChange} label="Sekcje profilu">
       {activeTab === 'info' && <InfoTab pet={pet} />}
       {activeTab === 'health' && <HealthTab pet={pet} />}
+      {activeTab === 'activity' && <ActivityTab petId={pet.id} />}
     </Tabs>
   )
 }
@@ -224,5 +228,29 @@ function ActionsButton({ pet, isOpen, onClick }) {
         Akcje
       </button>
     </div>
+  )
+}
+
+
+function ActivityTab({ petId }) {
+  const { data: activities, error, isLoading, reload } = useAsync(() => getActivities(petId, 7), [petId])
+
+  if (isLoading) return <Spinner showLabel label="Wczytyję aktyność..." />
+  if (error) return <ErrorState title='Nie udało się wczytać aktyności' error={error} onRetry={reload} />
+  if (activities.length === 0) {
+    return (
+      <EmptyState
+        icon={Footprints}
+        title="Brak aktyności z ostanich 7 dni"
+        description="Zeskanuj zawieszkę swoim telefonem, żeby jednym dotknieciem zapisać karmienie albo spacer"
+      />
+    )
+  }
+
+  return (
+    <Card padding='sm'>
+      <h2 className="mb-3 text-sm font-semibold text-ink-muted">Ostatnie 7 dni</h2>
+      <ActivityList activities={activities} />
+    </Card>
   )
 }
