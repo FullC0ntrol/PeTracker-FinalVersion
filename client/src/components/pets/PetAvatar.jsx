@@ -1,31 +1,33 @@
 import { cn } from '../../lib/cn'
+import PetArt from './PetArt.jsx'
 
-const SPECIES_TONES = {
-  dog: 'bg-pine-soft text-pine',
-  cat: 'bg-ember-soft text-ink',
-  other: 'bg-sky/15 text-ink',
+// Kolor z gatunku, bo zwierzę nie ma w bazie własnego pola koloru.
+// Barwy nasycone, bo na bladych tłach (pine-soft) biały pyszczek ginie.
+const SPECIES_COLORS = {
+  dog: 'var(--color-ember)',
+  cat: 'var(--color-sky)',
+  other: 'var(--color-amber)',
 }
 
 const SIZES = {
-  sm: 'size-10 rounded-xl text-lg',
-  md: 'size-14 rounded-2xl text-2xl',
-  lg: 'size-20 rounded-2xl text-4xl',
-  xl: 'size-40 rounded-3xl text-7xl',
+  sm: 'size-10 rounded-xl',
+  md: 'size-14 rounded-2xl',
+  lg: 'size-20 rounded-2xl',
+  xl: 'size-40 rounded-3xl',
 }
 
-export default function PetAvatar({ name, species, size = 'md', isLost = false, className = '' }) {
+export default function PetAvatar({ species, size = 'md', isLost = false, className = '' }) {
   return (
     <span
-      aria-hidden="true"
+      style={{ '--pet': SPECIES_COLORS[species] ?? SPECIES_COLORS.other }}
       className={cn(
-        'grid shrink-0 place-items-center font-display font-bold',
-        SPECIES_TONES[species] ?? SPECIES_TONES.other,
+        'block shrink-0 overflow-hidden',
         SIZES[size],
         isLost && 'ring-4 ring-alert',
         className,
       )}
     >
-      {name?.trim().charAt(0).toUpperCase() || '?'}
+      <PetArt species={species} className="size-full" />
     </span>
   )
 }
