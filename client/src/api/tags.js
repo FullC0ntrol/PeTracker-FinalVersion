@@ -17,3 +17,7 @@ import { request } from './request.js'
 export function resolveTag(code) {
   return request('GET', `/tags/${encodeURIComponent(code)}`)
 }
+
+export function createTag(petId){
+  return request('POST', `/pets/${encodeURIComponent(petId)}/tag`)
+}

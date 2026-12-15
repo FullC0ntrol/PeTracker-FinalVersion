@@ -1,8 +1,13 @@
 import { Router } from 'express'
 import { query } from '../db.js'
 
-import { loadUser } from '../middleware/requireAuth.js'
-import { normalizeTagCode } from '../services/tagCodes.js'
+import { loadUser, requireAuth } from '../middleware/requireAuth.js'
+import { generateTagCode, normalizeTagCode } from '../services/tagCodes.js'
+
+import { HttpError } from '../errors.js'
+import { toPet } from '../mappers.js'
+
+import { findOwnPet } from '../services/pets.js'
 
 export const tagsRouter = Router()
 
@@ -49,3 +54,22 @@ tagsRouter.get('/tags/:code', loadUser, async (req, res) => {
   res.json({ variant: 'found', code, pet: publicPet, phone: tag.phone })
 })
 
+// POST /api/pets/:id/tag - generuje zawieszkę zwierzęcia (D9). Wymiana kodu to priorytet 2.
+tagsRouter.post('/pets/:id/tag', requireAuth, async (req,res) => {
+  const pet = await findOwnPet(req.params.id, req.user.id)
+  if (pet.tag_code) throw new HttpError(409, 'To zwierzę ma już zawieszkę.')
+  if (!req.user.phone) {
+    throw new HttpError(400, 'Najpierw podaj numer telefonu w ustawieniach - znalazca musi mieć jak się skontaktować.')
+  }
+
+  // Kolizja losowego kodu jest skrajnie mało prawdopodobna, ale tania do obsłużenia:
+  // ON CONFLICT DO NOTHING nic nie wstawi, więc losujemy jeszcze raz.
+  for (let  attempt = 0; attempt < 5; attempt++){
+    const { rowCount } = await query('INSERT INTO tags (code, pet_id) VALUES ($1, $2) ON CONFLICT (code) DO NOTHING', [
+      generateTagCode(),
+      req.params.id
+    ])
+    if (rowCount === 1) return res.status(201).json(toPet(await findOwnPet(req.params.id, req.user.id)))
+  }
+  throw new Error('Nie udało się wygenerować unikalnego kodu zawieszki.')
+})

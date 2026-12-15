@@ -14,6 +14,7 @@ import PetNewPage from './pages/owner/PetNewPage.jsx'
 import PetEditPage from './pages/owner/PetEditPage.jsx'
 import TagPage from './pages/finder/TagPage.jsx'
 import ShareLocationPage from './pages/finder/ShareLocationPage.jsx'
+import PetTagPage from './pages/owner/PetTagPage.jsx'
 
 import PublicLayout from './components/layout/PublicLayout'
 import RootLayout from './components/layout/RootLayout'
@@ -25,7 +26,6 @@ import DevUiRoute from './pages/DevUi.jsx'
 
 export const router = createBrowserRouter([
   {
-
     element: <RootLayout />,
     children: [
       {
@@ -37,7 +37,7 @@ export const router = createBrowserRouter([
           { path: 'auth/verify', element: <Placeholder title="Weryfikacja logowania" /> },
           { path: '*', element: <NotFoundPage /> },
           { path: 'rejestracja', element: <RegisterPage /> },
-          { path: 'dev-ui', element: <DevUiRoute /> }, // STRONA DO TESTOWANIA KOMPONENTOW UI . USUN 
+          { path: 'dev-ui', element: <DevUiRoute /> }, // STRONA DO TESTOWANIA KOMPONENTOW UI . USUN
         ],
       },
       {
@@ -58,8 +58,8 @@ export const router = createBrowserRouter([
               { path: 'zwierzeta/nowe', element: <PetNewPage /> },
               { path: 'zwierzeta/:id', element: <PetProfilePage /> },
               { path: 'zwierzeta/:id/edytuj', element: <PetEditPage /> },
-              { path: 'zwierzeta/:id/tag', element: <Placeholder title="Tag zwierzęcia" /> },
-              { path: 'ustawienia', element: <SettingsPage />},
+              { path: 'zwierzeta/:id/tag', element: <PetTagPage /> },
+              { path: 'ustawienia', element: <SettingsPage /> },
             ],
           },
         ],
