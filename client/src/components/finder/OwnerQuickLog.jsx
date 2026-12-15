@@ -56,7 +56,7 @@ export default function OwnerQuickLog({ pet }) {
       )}
 
       <div className="grid gap-3">
-        {ACTIONS.map((action) => {
+        {ACTIONS.map((action) => (
           <Button
             key={action.type}
             size="xl"
@@ -68,7 +68,7 @@ export default function OwnerQuickLog({ pet }) {
             >
               {savingType === action.type ? 'Zapisuję...' : action.label}
           </Button>
-        })}
+        ))}
       </div>
 
       <Button to={`/zwierzeta/${pet.id}`} variant='ghost' fullWidth>
