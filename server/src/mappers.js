@@ -23,3 +23,13 @@ export function toPet(row) {
 export function toActivity(row) {
   return { id: row.id, petId: row.pet_id, type: row.type, occurredAt: row.occurred_at }
 }
+
+export function toScan(row) {
+  return {
+    id: row.id,
+    tagCode: row.tag_code,
+    scannedAt: row.scanned_at,
+    userAgent: row.user_agent,
+    byOwner: row.by_owner,
+  }
+}

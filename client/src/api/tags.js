@@ -21,3 +21,7 @@ export function resolveTag(code) {
 export function createTag(petId){
   return request('POST', `/pets/${encodeURIComponent(petId)}/tag`)
 }
+
+export function getTagScans(petId) {
+  return request('GET', `/pets/${encodeURIComponent(petId)}/scans`)
+}

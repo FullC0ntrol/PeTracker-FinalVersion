@@ -1,18 +1,21 @@
 import { useRef, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { QRCodeSVG } from 'qrcode.react'
-import { Check, Copy, Download, ExternalLink, QrCode } from 'lucide-react'
+import { Check, Copy, Download, ExternalLink, QrCode, ScanLine } from 'lucide-react'
 import { getPetById } from '../../api/pets.js'
 import PageHeader from '../../components/layout/PageHeader.jsx'
 import Button from '../../components/ui/Button.jsx'
 import Card from '../../components/ui/Card.jsx'
+import EmptyState from '../../components/ui/EmptyState.jsx'
 import ErrorState from '../../components/ui/ErrorState.jsx'
 import Notice from '../../components/ui/Notice.jsx'
 import NfcWriter from '../../components/pets/NfcWriter.jsx'
 import Spinner from '../../components/ui/Spinner.jsx'
 import { useAsync } from '../../hooks/useAsync.js'
 import { useAuth } from '../../hooks/useAuth.js'
-import { createTag } from '../../api/tags.js'
+import { createTag, getTagScans } from '../../api/tags.js'
+import ScanList from '../../components/tags/ScanList.jsx'
+
 /*
   /zwierzeta/:id/tag — zawieszka zwierzęcia (UC3, UC8, decyzja D9):
   wygenerowanie kodu, kod QR do wydruku, adres do zapisania na tagu NFC i historia skanowań.
@@ -43,6 +46,7 @@ export default function PetTagPage() {
         }
       />
       {pet.tagCode ? <TagDetails pet={pet} /> : <CreateTag pet={pet} onCreated={setUpdatedPet} />}
+      <ScanHistory petId={pet.id} />
     </div>
   )
 }
@@ -184,5 +188,30 @@ function TagDetails({ pet }) {
         </Button>
       </Card>
     </div>
+  )
+}
+
+function ScanHistory({ petId }) {
+  const { data: scans, error, isLoading, reload } = useAsync(() => getTagScans(petId), [petId])
+
+  return (
+    <section aria-labelledby="scan-history-heading" className="space-y-3">
+      <div>
+        <h2 id="scan-history-heading" className="text-lg font-semibold">
+          Historia skanowań
+        </h2>
+        <p className="text-sm text-ink-muted">Każde otwarcie strony zawieszki: kiedy i jaką przeglądarką.</p>
+      </div>
+      {isLoading && <Spinner showLabel label="Wczytuję historię…" />}
+      {error && <ErrorState title="Nie udało się wczytać historii" error={error} onRetry={reload} />}
+      {scans?.length === 0 && (
+        <EmptyState icon={ScanLine} title="Brak skanowań" description="Gdy ktoś zeskanuje zawieszkę, zobaczysz to tutaj." />
+      )}
+      {scans?.length > 0 && (
+        <Card padding="sm">
+          <ScanList scans={scans} />
+        </Card>
+      )}
+    </section>
   )
 }

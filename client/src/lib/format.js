@@ -87,3 +87,37 @@ export function formatRelative(value) {
 export function formatDateTime(value) {
   return dateTimeFormatter.format(new Date(value))
 }
+
+/*
+  Przeglądarka i system z nagłówka User-Agent, np. „Chrome · Android”.
+  Kolejność sprawdzania ma znaczenie: Edge i Samsung Internet też mają w nazwie „Chrome”,
+  a Chrome — „Safari”, więc najpierw szukamy nazw bardziej szczegółowych.
+*/
+export function describeUserAgent(userAgent = '') {
+  const os = /Android/i.test(userAgent)
+    ? 'Android'
+    : /iPhone|iPad|iPod/i.test(userAgent)
+      ? 'iOS'
+      : /Windows/i.test(userAgent)
+        ? 'Windows'
+        : /Mac OS X|Macintosh/i.test(userAgent)
+          ? 'macOS'
+          : /Linux/i.test(userAgent)
+            ? 'Linux'
+            : null
+
+  const browser = /Edg(e|A|iOS)?\//.test(userAgent)
+    ? 'Edge'
+    : /SamsungBrowser/.test(userAgent)
+      ? 'Samsung Internet'
+      : /Firefox|FxiOS/.test(userAgent)
+        ? 'Firefox'
+        : /Chrome|CriOS/.test(userAgent)
+          ? 'Chrome'
+          : /Safari/.test(userAgent)
+            ? 'Safari'
+            : null
+
+  if (!os && !browser) return userAgent ? userAgent.split(/[ /]/)[0] : 'Nieznana przeglądarka'
+  return [browser ?? 'Przeglądarka', os].filter(Boolean).join(' · ')
+}
