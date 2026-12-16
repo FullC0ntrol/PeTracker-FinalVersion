@@ -164,16 +164,14 @@ function InfoTab({ pet }) {
   ]
 
   return (
-    <Card padding="sm">
-      <dl className="divide-y divide-line">
-        {rows.map(([label, value]) => (
-          <div key={label} className="flex justify-between gap-4 py-3 first:pt-0 last:pb-0">
-            <dt className="text-ink-muted">{label}</dt>
-            <dd className="text-right font-medium">{value}</dd>
-          </div>
-        ))}
-      </dl>
-    </Card>
+    <div className="grid grid-cols-2 gap-3">
+      {rows.map(([label, value]) => (
+        <Card key={label} padding="sm">
+          <p className="text-xs font-semibold tracking-wide text-ink-muted uppercase">{label}</p>
+          <p className="mt-1 font-display text-lg leading-snug font-semibold">{value}</p>
+        </Card>
+      ))}
+    </div>
   )
 }
 
@@ -235,14 +233,14 @@ function ActionsButton({ pet, isOpen, onClick }) {
 function ActivityTab({ petId }) {
   const { data: activities, error, isLoading, reload } = useAsync(() => getActivities(petId, 7), [petId])
 
-  if (isLoading) return <Spinner showLabel label="Wczytyję aktyność..." />
-  if (error) return <ErrorState title='Nie udało się wczytać aktyności' error={error} onRetry={reload} />
+  if (isLoading) return <Spinner showLabel label="Wczytuję aktywność…" />
+  if (error) return <ErrorState title='Nie udało się wczytać aktywności' error={error} onRetry={reload} />
   if (activities.length === 0) {
     return (
       <EmptyState
         icon={Footprints}
-        title="Brak aktyności z ostanich 7 dni"
-        description="Zeskanuj zawieszkę swoim telefonem, żeby jednym dotknieciem zapisać karmienie albo spacer"
+        title="Brak aktywności z ostatnich 7 dni"
+        description="Zeskanuj zawieszkę swoim telefonem, żeby jednym dotknięciem zapisać karmienie albo spacer"
       />
     )
   }

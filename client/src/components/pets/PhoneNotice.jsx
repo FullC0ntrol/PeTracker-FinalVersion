@@ -6,7 +6,7 @@ import Notice from '../ui/Notice.jsx'
 export default function PhoneNotice() {
   return (
     <Notice 
-      type="warning"
+      tone="warning"
       title="Dodaj numer telefonu"
       action={
         <Button to="/ustawienia" variant="secondary" size="sm">

@@ -21,7 +21,7 @@ export default function OwnerLayout() {
               to="/ustawienia"
               aria-label={`Konto: ${user.name}`}
               title={user.name}
-              className="grid size-10 place-items-center rounded-full bg-ink font-display font-bold text-paper transition-transform active:scale-95"
+              className="grid size-10 place-items-center rounded-full bg-pine-soft font-display font-bold text-pine ring-1 ring-line transition-transform active:scale-95"
             >
               {user.name.trim().charAt(0).toUpperCase()}
             </Link>

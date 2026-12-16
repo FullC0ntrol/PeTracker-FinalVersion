@@ -94,8 +94,8 @@ export default function PetArt({ species, className = '' }) {
   return (
     <svg viewBox="0 0 120 120" className={className} aria-hidden="true">
       <rect width="120" height="120" fill="var(--pet)" />
-      <circle cx="98" cy="18" r="26" fill="#fff" opacity="0.18" />
-      <circle cx="14" cy="108" r="20" fill="#fff" opacity="0.14" />
+      <circle cx="98" cy="18" r="26" fill="#fff" opacity="0.12" />
+      <circle cx="14" cy="108" r="20" fill="#fff" opacity="0.1" />
       <g transform="translate(0 6)">
         <Art />
       </g>

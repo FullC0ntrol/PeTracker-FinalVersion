@@ -38,7 +38,7 @@ export default function Tabs({ tabs, activeTab, onChange, label, children }) {
         role="tablist"
         aria-label={label}
         onKeyDown={handleKeyDown}
-        className="flex gap-1 overflow-x-auto border-b border-line"
+        className="flex gap-1 rounded-2xl bg-line/60 p-1"
       >
         {tabs.map((tab) => {
           const isActive = tab.id === activeTab
@@ -53,10 +53,10 @@ export default function Tabs({ tabs, activeTab, onChange, label, children }) {
               tabIndex={isActive ? 0 : -1}
               onClick={() => onChange(tab.id)}
               className={cn(
-                '-mb-px border-b-2 px-3 py-2.5 text-sm font-semibold whitespace-nowrap transition-colors',
+                'flex-1 rounded-xl px-3 py-2 text-sm font-semibold whitespace-nowrap transition-colors',
                 isActive
-                  ? 'border-pine text-pine'
-                  : 'border-transparent text-ink-muted hover:text-ink',
+                  ? 'bg-surface text-ink shadow-card'
+                  : 'text-ink-muted hover:text-ink',
               )}
             >
               {tab.label}
@@ -65,7 +65,7 @@ export default function Tabs({ tabs, activeTab, onChange, label, children }) {
         })}
       </div>
 
-      <div id={panelId} role="tabpanel" aria-labelledby={tabId(activeTab)} className="pt-6">
+      <div id={panelId} role="tabpanel" aria-labelledby={tabId(activeTab)} className="pt-4">
         {children}
       </div>
     </div>

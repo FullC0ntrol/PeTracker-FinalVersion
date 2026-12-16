@@ -86,7 +86,7 @@ export default function LostModeSwitch({ pet, onChange }) {
                 i będzie mógł wysłać Ci SMS ze swoją lokalizacją.
               </p>
               {!user.phone && (
-                <Notice tone="warning" title="Nie masz podanego numeru teleofnu">
+                <Notice tone="warning" title="Nie masz podanego numeru telefonu">
                   Znalazca nie będzie mógł zadzwonić ani wysłać SMS-a.{' '}
                   <Link to="/ustawienia" className="font-semibold underline underline-offset-4">
                     Uzupełnij w ustawieniach
@@ -104,7 +104,7 @@ export default function LostModeSwitch({ pet, onChange }) {
                 onChange={(event) => setMessage(event.target.value)}
                 rows={3}
                 maxLength={500}
-                placeholder="np. Jest płochliwy - nie łapo go, tylko daj znać, gdzie jest."
+                placeholder="np. Jest płochliwy - nie łap go, tylko daj znać, gdzie jest."
               />
             </div>  
           ) : (

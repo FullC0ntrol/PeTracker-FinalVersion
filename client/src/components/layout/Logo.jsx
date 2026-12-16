@@ -10,7 +10,7 @@ export default function Logo({ to = '/' }) {
       <span className="grid size-9 place-items-center rounded-xl bg-pine text-paper">
         <PawPrint size={20} aria-hidden="true" />
       </span>
-      PeTracer
+      PeTracker
     </Link>
   )
 }

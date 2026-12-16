@@ -2,11 +2,11 @@ import { cn } from '../../lib/cn'
 import PetArt from './PetArt.jsx'
 
 // Kolor z gatunku, bo zwierzę nie ma w bazie własnego pola koloru.
-// Barwy nasycone, bo na bladych tłach (pine-soft) biały pyszczek ginie.
+// Trzy odcienie zieleni pasujące do pine — lekko różne, żeby gatunki dało się odróżnić.
 const SPECIES_COLORS = {
-  dog: 'var(--color-ember)',
-  cat: 'var(--color-sky)',
-  other: 'var(--color-amber)',
+  dog: 'var(--color-pet-dog)',
+  cat: 'var(--color-pet-cat)',
+  other: 'var(--color-pet-other)',
 }
 
 const SIZES = {
